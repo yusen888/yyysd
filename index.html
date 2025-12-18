@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>Sonic1 Genesis NFT 原价回购窗口</title>
+
+<style>
+:root{
+  --bg:#0e0f14;
+  --panel:#14161d;
+  --border:#1f2430;
+  --text:#eef0f4;
+  --muted:#9aa4b2;
+  --blue:#3b82f6;
+  --blue2:#2563eb;
+  --green:#22c55e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei";
+  color:var(--text);
+  background:
+    radial-gradient(900px 520px at 50% -220px,#121a35 0%,#0e0f14 62%),
+    linear-gradient(180deg,#0e0f14 0%,#0a0b10 100%);
+}
+.wrap{max-width:940px;margin:0 auto;padding:46px 16px 80px}
+.card{
+  background:linear-gradient(180deg,#151a2a,#14161d);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 0 0 1px rgba(59,130,246,.06), 0 20px 80px rgba(0,0,0,.35);
+}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.2px}
+.sub{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.7}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+a.cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 20px;
+  border-radius:16px;
+  background:linear-gradient(180deg,var(--blue),var(--blue2));
+  color:#fff;
+  font-weight:900;
+  font-size:15px;
+  text-decoration:none;
+  cursor:pointer;
+  user-select:none;
+}
+button.btn{
+  padding:14px 18px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:#0f1424;
+  color:var(--text);
+  font-weight:700;
+  cursor:pointer;
+}
+button.btn:disabled{opacity:.55;cursor:not-allowed}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  color:var(--muted);
+  font-size:12px;
+}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.helper{
+  margin-top:10px;
+  font-size:13px;
+  color:#93c5fd;
+  line-height:1.55;
+}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+@media(min-width:900px){.grid{grid-template-columns:1.1fr .9fr}}
+.panel{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;
+  padding:16px;
+}
+.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+.line:last-child{border-bottom:none}
+.k{color:var(--muted)}
+.v.ok{color:var(--green);font-weight:800}
+.small{
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px dashed rgba(255,255,255,.14);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="card">
+
+    <h1>Sonic1 Genesis NFT<br>原价回购窗口</h1>
+
+    <div class="sub">
+      在 OpenSea 官方页面以 <span class="mono">0.003 ETH</span> 铸造  
+      <br>1 月 5 日前铸造 自动加入 原价包赔计划  
+      <br>铸造后返回本页 Connect 钱包 即视为绑定成功
+    </div>
+
+    <div class="row">
+      <a class="cta"
+         id="mintLink"
+         href=" "
+         target="_blank"
+         rel="noopener noreferrer">
+        🚀 立即铸造 · 加入包赔计划
+      </a >
+
+      <button class="btn" id="connectBtn">Connect 钱包</button>
+
+      <button class="btn" id="buybackBtn" disabled>回购通道 · 1 月 5 日开启</button>
+
+      <span class="pill">Wallet <span class="mono" id="wallet">未连接</span></span>
+    </div>
+
+    <div class="helper">
+      ✔ 仅限官方 OpenSea 铸造  
+      ✔ 原价回购仅限 1 月 5 日前铸造的钱包地址  
+      ✔ 回购按原价 <span class="mono">0.003 ETH</span> 执行
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="line"><div class="k">状态</div><div class="v" id="status">未连接钱包</div></div>
+        <div class="line"><div class="k">检测到 NFT</div><div class="v" id="nft">未检测</div></div>
+        <div class="line"><div class="k">资格</div><div class="v" id="elig">连接后检测</div></div>
+        <div class="line"><div class="k">回购</div><div class="v" id="bb">1 月 5 日后开放</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="k">回购流程 点击回购时显示</div>
+        <div class="small">
+          • 1 月 5 日后 回购通道开放  
+          <br>• 点击回购 获取回购地址  
+          <br>• 将 NFT 发送至指定地址  
+          <br>• 15 分钟内 原铸造地址收到 <span class="mono">0.003 ETH</span>  
+          <br><br>
+          原价回购仅限 1 月 5 日前铸造的钱包地址  
+        </div>
+      </div>
+    </div>
+
+    <div class="small">
+      本计划为人工执行 使用项目储备资金  
+      <br>非智能合约回购 不构成投资建议
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const url = "https://opensea.io/zh-CN/collection/sonic1-104141228/overview";
+  const a = document.getElementById("mintLink");
+  a.addEventListener("click", function(){
+    try{ window.open(url, "_blank", "noopener"); }catch(e){}
+  });
+})();
+
+(function(){
+  const buybackOpens = new Date("2026-01-05T00:00:00+08:00").getTime();
+  const btn = document.getElementById("buybackBtn");
+  const bb = document.getElementById("bb");
+
+  function tick(){
+    const opened = Date.now() >= buybackOpens;
+    btn.disabled = !opened;
+    btn.textContent = opened ? "回购通道已开启 · 点击回购" : "回购通道 · 1 月 5 日开启";
+    bb.textContent = opened ? "已开放" : "1 月 5 日后开放";
+  }
+  tick();
+  setInterval(tick, 15000);
+
+  btn.addEventListener("click", function(){
+    if(btn.disabled){
+      alert("回购通道将在 1 月 5 日开启");
+      return;
+    }
+    alert("回购流程\\n\\n1 获取回购地址\\n2 将 NFT 发送至指定地址\\n3 15 分钟内 原铸造地址收到 0.003 ETH\\n\\n原价回购仅限 1 月 5 日前铸造的钱包地址");
+  });
+})();
+
+document.getElementById("connectBtn").addEventListener("click", async function(){
+  const w = document.getElementById("wallet");
+  const st = document.getElementById("status");
+  if(!window.ethereum){
+    st.textContent = "未检测到钱包";
+    alert("未检测到钱包 请安装 MetaMask 或使用钱包浏览器");
+    return;
+  }
+  try{
+    const acc = await window.ethereum.request({method:"eth_requestAccounts"});
+    const a = acc[0];
+    w.textContent = a.slice(0,6) + "..." + a.slice(-4);
+    st.textContent = "钱包已连接";
+  }catch(e){
+    st.textContent = "连接失败";
+  }
+});
+</script>
+</body>
+</html>
